@@ -459,25 +459,25 @@ export function BikeImage({ bike, view = "side", className, alt }: BikeImageProp
           <line
             x1={g.headBottom[0]}
             y1={g.headBottom[1] + 8}
-            x2={g.frontX + 6}
-            y2={g.axleY - 6}
+            x2={g.frontX + 30}
+            y2={g.axleY - 56}
             stroke={shade}
             strokeWidth={20}
           />
           <line
             x1={g.headBottom[0]}
             y1={g.headBottom[1] + 8}
-            x2={g.frontX + 6}
-            y2={g.axleY - 6}
+            x2={g.frontX + 30}
+            y2={g.axleY - 56}
             stroke={paint}
             strokeWidth={14}
           />
           {/* steering rod running back to the head tube */}
           <line
-            x1={g.frontX + 10}
-            y1={g.axleY - 30}
+            x1={g.frontX + 26}
+            y1={g.axleY - 74}
             x2={g.headBottom[0] - 6}
-            y2={g.headBottom[1] - 16}
+            y2={g.headBottom[1] - 20}
             stroke="#6E747C"
             strokeWidth={5}
           />
@@ -491,8 +491,8 @@ export function BikeImage({ bike, view = "side", className, alt }: BikeImageProp
         // is barely visible behind the first — suggested, not drawn twice.
         <use
           href={`#${uid}-wf`}
-          transform={`translate(${g.frontX + 54} ${g.axleY})`}
-          opacity={0.4}
+          transform={`translate(${g.frontX + 104} ${g.axleY})`}
+          opacity={0.45}
         />
       )}
       <use
@@ -504,25 +504,25 @@ export function BikeImage({ bike, view = "side", className, alt }: BikeImageProp
       {g.cargo > 0 && (
         <g>
           <path
-            d={`M ${g.frontX - 38} ${g.axleY - 168}
-                L ${g.headBottom[0] - 66} ${g.axleY - 176}
-                L ${g.headBottom[0] - 66} ${g.axleY - 52}
-                L ${g.frontX - 38} ${g.axleY - 44} Z`}
-            fill={lighten(paint, 0.5)}
+            d={`M ${g.frontX + 38} ${g.axleY - 190}
+                L ${g.headBottom[0] - 58} ${g.axleY - 196}
+                L ${g.headBottom[0] - 58} ${g.axleY - 66}
+                L ${g.frontX + 38} ${g.axleY - 60} Z`}
+            fill={lighten(paint, 0.42)}
             stroke={shade}
             strokeWidth={6}
             strokeLinejoin="round"
           />
           {/* top rail, and a bench line on the three-wheelers */}
           <path
-            d={`M ${g.frontX - 30} ${g.axleY - 142} L ${g.headBottom[0] - 74} ${g.axleY - 149}`}
+            d={`M ${g.frontX + 46} ${g.axleY - 162} L ${g.headBottom[0] - 66} ${g.axleY - 168}`}
             stroke={shade}
             strokeWidth={4}
             opacity={0.28}
           />
           {g.cargo === 3 && (
             <path
-              d={`M ${g.frontX - 30} ${g.axleY - 98} L ${g.headBottom[0] - 74} ${g.axleY - 104}`}
+              d={`M ${g.frontX + 46} ${g.axleY - 116} L ${g.headBottom[0] - 66} ${g.axleY - 122}`}
               stroke={shade}
               strokeWidth={5}
               opacity={0.26}
@@ -558,10 +558,10 @@ export function BikeImage({ bike, view = "side", className, alt }: BikeImageProp
 
       {/* ------------------------------------------------------------ fork/leg */}
       {g.cargo > 0 ? (
-        // Short stub fork hanging off the front of the beam.
+        // Short stub fork dropping from the front of the beam to the hub.
         <line
-          x1={g.frontX + 4}
-          y1={g.axleY - 74}
+          x1={g.frontX + 26}
+          y1={g.axleY - 52}
           x2={g.frontX}
           y2={g.axleY}
           stroke={darken(paint, 0.35)}
