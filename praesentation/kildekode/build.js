@@ -68,146 +68,147 @@ const notes = {};
 [Sliden står mørk, når I kommer ind]
 [KLIK 1 – lyset tændes, trøjerne og KITCLUB kommer frem]
 
-Det her er KITCLUB – min Shopify-webshop med originale, brugte fodboldtrøjer. Idéen kommer fra min egen interesse for fodbold og vintage-trøjer.
+Det her er KITCLUB – min webshop med originale, brugte fodboldtrøjer. Jeg startede den, fordi jeg selv elsker gamle trøjer og ville bruge det, jeg har lært om e-handel.
 
 [KLIK 2 – navn og eksamen]
 
-Mit spørgsmål er: Kan webshoppen med tre trøjer blive et profitabelt hobbyprojekt med 30–50 trøjer på lager?
+Spørgsmålet er: Kan tre trøjer blive til et profitabelt hobbyprojekt?
 
-[KLIK → næste slide: Morph zoomer ind på trøjerne]`;
+[KLIK → næste slide]`;
+}
+
+const SEC = 'Hovedpræsentation · 7 slides';
+// small "valg"-label used on every main slide: what I chose
+function choice(s, text, o = {}) {
+  txt(s, [
+    { text: 'MIT VALG  ', options: { bold: true, charSpacing: 4, color: C.lime, fontSize: 11 } },
+    { text, options: { color: C.cream, fontSize: 15 } },
+  ], Object.assign({ x: 0.6, y: 1.52, w: 12.13, h: 0.34, objectName: 'choice' }, o));
+}
+// label + text block
+function blockTxt(s, x, y, w, h, head, body, name, o = {}) {
+  txt(s, [
+    { text: head, options: { fontSize: 11, bold: true, charSpacing: 3, color: o.headColor || C.brass, breakLine: true } },
+    { text: body, options: { fontSize: o.fs || 14, color: C.cream } },
+  ], { x, y, w, h, objectName: name, paraSpaceAfter: 2 });
 }
 
 // =========================================================
-// SLIDE 2 – Hvorfor KITCLUB?
+// SLIDE 2 – Indsigt: problemet er tillid
 // =========================================================
 {
-  const s = newSlide('Hovedpræsentation · 7 slides', 'morph');
+  const s = newSlide(SEC, 'morph');
   s.background = { color: C.ink };
   img(s, 'room.jpg', { x: -3.63, y: -1.95, w: 20.67, h: 11.63, objectName: '!!room' });
   img(s, 'grad_sides.png', { x: 0, y: 0, w: 13.333, h: 7.5, objectName: 'shade' });
-  kicker(s, '02  ·  HVORFOR KITCLUB?');
-  title(s, 'To sider af samme trøje');
-  txt(s, '5 interviews  ·  3 brugertests  ·  23 markedsannoncer', { x: 7.9, y: 0.98, w: 4.83, h: 0.3, fontSize: 12, color: C.brass, align: 'right', charSpacing: 1, objectName: 'data' });
-  txt(s, 'Stemningsbillede · AI-genereret', { x: 5.17, y: 6.62, w: 3.0, h: 0.22, fontSize: 9, color: C.muted, align: 'center', objectName: 'ailabel' });
-
+  kicker(s, '02  ·  INDSIGT');
+  title(s, 'Problemet er tillid – ikke udvalg', { w: 8.5 });
+  txt(s, '5 interviews  ·  3 brugertests  ·  23 annoncer', { x: 8.6, y: 0.98, w: 4.13, h: 0.3, fontSize: 12, color: C.brass, align: 'right', objectName: 'data' });
+  txt(s, 'Stemningsbillede · AI-genereret', { x: 5.17, y: 6.66, w: 3.0, h: 0.22, fontSize: 9, color: C.muted, align: 'center', objectName: 'ailabel' });
   const col = (x, label, items, prefix) => {
     txt(s, label, { x, y: 1.78, w: 4.1, h: 0.3, fontSize: 12, bold: true, charSpacing: 5, color: C.brass, objectName: prefix + 'Label' });
     hline(s, x, 2.14, 4.1, C.brass, 0.75, prefix + 'Rule');
-    items.forEach((it, i) => {
-      const y = 2.32 + i * 0.84;
-      txt(s, [
-        { text: it[0], options: { fontSize: 17, bold: true, color: C.cream, breakLine: true } },
-        { text: it[1], options: { fontSize: 12, color: C.muted } },
-      ], { x, y, w: 4.1, h: 0.68, objectName: prefix + 'Item' + i });
-    });
+    items.forEach((it, i) => txt(s, [
+      { text: it[0], options: { fontSize: 18, bold: true, color: C.cream, breakLine: true } },
+      { text: it[1], options: { fontSize: 12.5, color: C.muted } },
+    ], { x, y: 2.32 + i * 0.84, w: 4.1, h: 0.72, objectName: prefix + 'Item' + i }));
   };
   col(0.6, 'KØBERNE', [
-    ['Usikkerhed om ægthed', 'Rationelt købsmotiv · kopier er blevet gode'],
-    ['Mangler mål og stand', 'Rationelt købsmotiv · en L fra 2005 er “kæmpestor”'],
-    ['Nostalgi, historie og klub', 'Emotionelt købsmotiv · “klubben betyder alt”'],
+    ['Er den ægte – og passer den?', 'Rationelle motiver: ægthed, mål og stand'],
+    ['Klub, minder og historie', 'Emotionelt motiv: “klubben betyder alt”'],
   ], 'buy');
   col(8.63, 'SÆLGERNE', [
-    ['Tidskrævende annoncering', '15–20 min. pr. annonce + spørgsmål og pakning'],
-    ['Usikker prisfastsættelse', 'Annoncepris er ikke det samme som salgspris'],
-    ['Samlinger bliver ikke solgt', 'Søren har 83 trøjer – det meste ligger på loftet'],
+    ['Det tager tid at sælge selv', '15–20 min. pr. annonce + spørgsmål og pakning'],
+    ['Hvad er trøjen værd?', 'Annoncepris er ikke det samme som salgspris'],
   ], 'sell');
   const quote = (x, q, who, name) => txt(s, [
-    { text: q, options: { fontFace: H, italic: true, fontSize: 17, color: C.cream, breakLine: true } },
-    { text: who, options: { fontSize: 11, color: C.brass, bold: true, charSpacing: 1 } },
-  ], { x, y: 4.95, w: 4.1, h: 1.5, objectName: name, paraSpaceAfter: 6 });
+    { text: q, options: { fontFace: H, italic: true, fontSize: 16, color: C.cream, breakLine: true } },
+    { text: who, options: { fontSize: 10.5, color: C.brass, bold: true, charSpacing: 1 } },
+  ], { x, y: 4.1, w: 4.1, h: 1.3, objectName: name, paraSpaceAfter: 6 });
   quote(0.6, '“Hvis sælgeren ikke vil sende billede af mærkerne, så køber jeg ikke.”', 'PETER, SAMLER  ·  R2, BILAG 7.2, R. 20', 'qPeter');
   quote(8.63, '“… alternativet er ikke Vinted, alternativet er, at de bliver liggende på loftet i ti år til.”', 'SØREN, SAMLER  ·  R5, BILAG 7.5, R. 32', 'qSoren');
-  footer(s, 'Kilder: Bork & Bergfors (2026, s. 39–40); interviews R1–R5 (bilag 7); rapporten s. 3–4.', '02 / 07');
-  click(s, ['buyLabel', 'buyRule', 'buyItem0', 'buyItem1', 'buyItem2'].map((n, i) => ({ name: n, fx: i < 2 ? 'fade' : 'rise', delay: i < 2 ? 0 : 150 + (i - 2) * 180, dur: 500 })));
-  click(s, ['sellLabel', 'sellRule', 'sellItem0', 'sellItem1', 'sellItem2'].map((n, i) => ({ name: n, fx: i < 2 ? 'fade' : 'rise', delay: i < 2 ? 0 : 150 + (i - 2) * 180, dur: 500 })));
-  click(s, [{ name: 'qPeter', fx: 'fade', dur: 700 }, { name: 'qSoren', fx: 'fade', delay: 400, dur: 700 }]);
-  notes[s._no] = `SLIDE 2 · Hvorfor KITCLUB? (ca. 40 sek.)
+  txt(s, [
+    { text: 'DERFOR  ', options: { bold: true, charSpacing: 4, color: C.lime, fontFace: B, fontSize: 12 } },
+    { text: 'gjorde jeg dokumentation – mærker, produktkode, mål og stand – til kernen i KITCLUB.', options: { fontFace: H, italic: true, fontSize: 20, color: C.cream } },
+  ], { x: 0.6, y: 5.72, w: 12.13, h: 0.8, align: 'center', objectName: 'derfor' });
+  footer(s, 'Kilder: Bork & Bergfors (2026, s. 39–40); R1–R5 (bilag 7); rapporten s. 3–4. Kvalitativ indsigt – kan ikke generaliseres.', '02 / 07');
+  const colClick = (p, q) => ['Label', 'Rule', 'Item0', 'Item1'].map((n, i) => ({ name: p + n, fx: i < 2 ? 'fade' : 'rise', delay: i < 2 ? 0 : 150 + (i - 2) * 180, dur: 500 })).concat([{ name: q, fx: 'fade', delay: 700, dur: 600 }]);
+  click(s, colClick('buy', 'qPeter'));
+  click(s, colClick('sell', 'qSoren'));
+  click(s, [{ name: 'derfor', fx: 'rise', dur: 700 }]);
+  notes[s._no] = `SLIDE 2 · Indsigt: problemet er tillid (ca. 35 sek.)
 
-Jeg har lavet fem interviews, tre brugertests og et tjek af 23 annoncer. Det giver kvalitativ indsigt – men det kan ikke generaliseres til hele markedet.
+Jeg startede med at lytte til begge sider: fem interviews, tre brugertests og 23 annoncer. Det giver dybde – ikke noget, der kan generaliseres.
 
 [KLIK 1 – køberne]
-Køberne er i tvivl om ægthed, mål og stand. Det er rationelle købsmotiver. Men trøjen handler også om nostalgi og klub – det emotionelle motiv.
+Køberne vil have trøjen af nostalgi, men tøver, fordi de er i tvivl om ægthed og størrelse.
 
 [KLIK 2 – sælgerne]
 Sælgerne mangler tid og ved ikke, hvad trøjerne er værd.
 
-[KLIK 3 – citaterne]
-Peter køber ikke uden billeder af mærkerne. Og Søren siger, at alternativet ikke er Vinted – det er loftet.`;
+[KLIK 3 – derfor]
+Derfor gjorde jeg dokumentation til kernen. Problemet er tillid – ikke udvalg.`;
 }
 
 // =========================================================
-// SLIDE 3 – Fra privat samling til webshop
+// SLIDE 3 – Valg: eget lager
 // =========================================================
 {
-  const s = newSlide('Hovedpræsentation · 7 slides', 'fade');
+  const s = newSlide(SEC, 'fade');
   img(s, 'bg_dark.jpg', { x: 0, y: 0, w: 13.333, h: 7.5, objectName: 'bg' });
   kicker(s, '03  ·  FORRETNINGSMODEL');
-  title(s, 'Fra privat samling til webshop');
-  txt(s, 'KITCLUB er ikke en markedsplads: Jeg køber trøjerne til eget lager og sælger dem videre.', { x: 0.6, y: 1.52, w: 11.5, h: 0.35, fontSize: 15, color: C.muted, objectName: 'sub' });
-  // brass rail
+  title(s, 'Eget lager – ikke en markedsplads', { w: 12.13 });
+  choice(s, 'Jeg køber, kontrollerer og dokumenterer selv trøjerne – og sælger dem videre fra eget lager.');
   hline(s, 0.45, 2.22, 12.43, C.brass, 3.5, 'rail');
   s.addShape(pres.shapes.OVAL, { x: 0.36, y: 2.13, w: 0.18, h: 0.18, fill: { color: C.brass }, line: { type: 'none' }, objectName: 'railEndL' });
   s.addShape(pres.shapes.OVAL, { x: 12.79, y: 2.13, w: 0.18, h: 0.18, fill: { color: C.brass }, line: { type: 'none' }, objectName: 'railEndR' });
-  const tags = [
-    ['01', 'Indkøb', 'Private samlinger, DBA og Facebook-grupper. Direkte opkøb, bud og samlekøb.'],
-    ['02', 'Kontrol', 'Mærker, produktkode, syninger og tryk tjekkes. Kopier afvises.'],
-    ['03', 'Dokumentation', 'Fotos af mærker og produktkode, mål i cm og en tydelig standsskala.'],
-    ['04', 'Videresalg', ''],
-  ];
+  const tags = [['01', 'Indkøb', 'Bud og samlekøb hos private'], ['02', 'Kontrol', 'Mærker og produktkode – kopier afvises'], ['03', 'Dokumentation', 'Fotos, mål i cm og standsskala'], ['04', 'Videresalg', '']];
   const tw = 2.86, gap = 0.23;
   tags.forEach((t, i) => {
-    const x = 0.6 + i * (tw + gap), cx = x + tw / 2;
-    const n = 'tag' + i;
+    const x = 0.6 + i * (tw + gap), cx = x + tw / 2, n = 'tag' + i;
     vline(s, cx, 2.24, 0.28, C.brass, 1.5, n + 'Hook');
-    rect(s, { x, y: 2.52, w: tw, h: 2.72, fill: { color: C.cream }, shadow: { type: 'outer', color: '000000', opacity: 0.45, blur: 8, offset: 3, angle: 90 } }, n + 'Card');
+    rect(s, { x, y: 2.52, w: tw, h: 2.3, fill: { color: C.cream }, shadow: { type: 'outer', color: '000000', opacity: 0.45, blur: 8, offset: 3, angle: 90 } }, n + 'Card');
     s.addShape(pres.shapes.OVAL, { x: cx - 0.07, y: 2.6, w: 0.14, h: 0.14, fill: { color: C.ink }, line: { color: C.brass, width: 1 }, objectName: n + 'Hole' });
-    txt(s, t[0], { x: x + 0.22, y: 2.82, w: 1.0, h: 0.5, fontFace: H, fontSize: 26, bold: true, color: C.wood, objectName: n + 'Num' });
-    txt(s, t[1].toUpperCase(), { x: x + 0.22, y: 3.36, w: tw - 0.44, h: 0.3, fontSize: 14, bold: true, charSpacing: 3, color: C.paperInk, objectName: n + 'Head' });
-    if (t[2]) txt(s, t[2], { x: x + 0.22, y: 3.74, w: tw - 0.44, h: 1.25, fontSize: 13, color: C.paperMuted, objectName: n + 'Body' });
+    txt(s, t[0], { x: x + 0.22, y: 2.8, w: 1.0, h: 0.5, fontFace: H, fontSize: 26, bold: true, color: C.wood, objectName: n + 'Num' });
+    txt(s, t[1].toUpperCase(), { x: x + 0.22, y: 3.32, w: tw - 0.44, h: 0.3, fontSize: 14, bold: true, charSpacing: 3, color: C.paperInk, objectName: n + 'Head' });
+    if (t[2]) txt(s, t[2], { x: x + 0.22, y: 3.72, w: tw - 0.44, h: 0.9, fontSize: 14, color: C.paperMuted, objectName: n + 'Body' });
   });
-  // tag 4 – the real webshop
   const x4 = 0.6 + 3 * (tw + gap);
-  img(s, 'desktop.jpg', { x: x4 + 0.18, y: 3.76, w: 2.5, h: 1.406, objectName: '!!desktop', altText: 'Screenshot af KITCLUBs forside på desktop' });
-  // bottom row – three statements
-  const by = 5.5;
-  const block = (x, w, head, body, name) => txt(s, [
-    { text: head, options: { fontSize: 11, bold: true, charSpacing: 3, color: C.brass, breakLine: true } },
-    { text: body, options: { fontSize: 13, color: C.cream } },
-  ], { x, y: by, w, h: 1.3, objectName: name, paraSpaceBefore: 0 });
-  block(0.6, 3.9, 'EFU · ÉT EKSEMPEL', 'Egenskab: billeder af produktkoden\nFordel: kunden kan vurdere ægtheden\nUdbytte: større tryghed ved købet', 'efu');
-  block(4.82, 3.9, 'INDKØB: BUD OG SAMLEKØB', 'Mathias annoncerede en Liverpool-trøje til 700 kr. og solgte den til 550 kr. – men afviste bud på 350 og 400 kr.', 'buyin');
-  block(9.04, 3.69, 'KONKURRENCE', 'Secondfootballshirts har 2.500+ trøjer. Jeg konkurrerer på udvalgte fund, personlig kontakt og lave omkostninger.', 'comp');
-  vline(s, 4.6, by, 1.25, C.line, 0.75, 'div1');
-  vline(s, 8.82, by, 1.25, C.line, 0.75, 'div2');
-  footer(s, 'Kilder: Pedersen (u.å., s. 56–57); R4, bilag 7.4, r. 8; bilag 8; rapporten s. 5–7. Vinted bruges som markedsreference, indtil erhvervsmæssige indkøb er afklaret.', '03 / 07');
+  img(s, 'desktop.jpg', { x: x4 + 0.18, y: 3.7, w: 2.5, h: 1.0, sizing: { type: 'cover', w: 2.5, h: 1.0 }, objectName: '!!desktop', altText: 'Screenshot af KITCLUBs forside på desktop' });
+  const by = 5.15;
+  blockTxt(s, 0.6, by, 3.9, 1.6, 'HVORFOR · EFU', 'Billeder af produktkoden (egenskab) lader kunden vurdere ægtheden (fordel) og giver tryghed (udbytte).', 'efu');
+  blockTxt(s, 4.82, by, 3.9, 1.6, 'AFVEJNING', 'Lageret binder kapital, og indkøbsprisen bliver min største risiko. Mathias gik fra 700 til 550 kr. – men afviste 350.', 'buyin');
+  blockTxt(s, 9.04, by, 3.69, 1.6, 'POSITION', 'Secondfootballshirts har 2.500+ trøjer. Jeg vinder ikke på udvalg, men på gode fund, personlig kontakt og lave omkostninger.', 'comp');
+  vline(s, 4.6, by, 1.45, C.line, 0.75, 'div1');
+  vline(s, 8.82, by, 1.45, C.line, 0.75, 'div2');
+  footer(s, 'Kilder: Pedersen (u.å., s. 56–57); R4, bilag 7.4, r. 8; R5, bilag 7.5, r. 26; bilag 8; rapporten s. 5–7.', '03 / 07');
+  const tagFx = [];
   for (let i = 0; i < 4; i++) {
-    const n = 'tag' + i;
-    const parts = [n + 'Hook', n + 'Card', n + 'Hole', n + 'Num', n + 'Head'].concat(i < 3 ? [n + 'Body'] : ['!!desktop']);
-    click(s, parts.map((p, j) => ({ name: p, fx: j === 0 ? 'wipeDown' : (j === 1 ? 'wipeDown' : 'fade'), delay: j < 2 ? j * 120 : 380, dur: j < 2 ? 380 : 450 })));
+    const n = 'tag' + i, base = i * 350;
+    [n + 'Hook', n + 'Card', n + 'Hole', n + 'Num', n + 'Head', i < 3 ? n + 'Body' : '!!desktop'].forEach((p, j) =>
+      tagFx.push({ name: p, fx: j < 2 ? 'wipeDown' : 'fade', delay: base + (j < 2 ? j * 100 : 300), dur: j < 2 ? 350 : 400 }));
   }
-  click(s, [{ name: 'efu', fx: 'rise', dur: 500 }, { name: 'div1', fx: 'fade', delay: 150, dur: 400 }, { name: 'buyin', fx: 'rise', delay: 250, dur: 500 }, { name: 'div2', fx: 'fade', delay: 400, dur: 400 }, { name: 'comp', fx: 'rise', delay: 500, dur: 500 }]);
-  notes[s._no] = `SLIDE 3 · Fra privat samling til webshop (ca. 40 sek.)
+  click(s, tagFx);
+  click(s, [{ name: 'efu', fx: 'rise', dur: 500 }, { name: 'div1', fx: 'fade', delay: 150, dur: 400 }, { name: 'buyin', fx: 'rise', delay: 300, dur: 500 }, { name: 'div2', fx: 'fade', delay: 450, dur: 400 }, { name: 'comp', fx: 'rise', delay: 600, dur: 500 }]);
+  notes[s._no] = `SLIDE 3 · Eget lager – ikke en markedsplads (ca. 35 sek.)
 
-KITCLUB er ikke en markedsplads. Jeg køber trøjerne til eget lager og sælger dem videre.
+[KLIK 1 – processen]
+Jeg valgte at købe til eget lager i stedet for at lave en markedsplads. Så kontrollerer jeg selv ægtheden, og sælgerne får ét samlet bud.
 
-[KLIK 1] Jeg køber hos private – med bud og samlekøb.
-[KLIK 2] Jeg kontrollerer mærker og produktkode.
-[KLIK 3] Jeg fotograferer og måler.
-[KLIK 4] Og så kommer trøjen på webshoppen.
-
-[KLIK 5 – nederste række]
-Med EFU-modellen: Egenskaben er billeder af produktkoden, fordelen er, at kunden kan vurdere ægtheden, og udbyttet er tryghed. Indkøbsprisen er afgørende – Mathias gik fra 700 til 550, men afviste 350. Secondfootballshirts er større, så jeg konkurrerer på gode fund og lave omkostninger.`;
+[KLIK 2 – hvorfor, afvejning, position]
+Med EFU-modellen: Billeder af produktkoden giver tryghed. Prisen er, at lageret binder kapital. Og jeg kan ikke slå Secondfootballshirts på udvalg – så jeg konkurrerer på gode fund og lave omkostninger.`;
 }
 
 // =========================================================
-// SLIDE 4A – En digital fodboldoplevelse (desktop)
+// SLIDE 4A – Design (desktop)
 // =========================================================
-const D = { x: 0.6, y: 1.98, w: 7.9, h: 4.444 };
+const D = { x: 0.6, y: 2.2, w: 7.6, h: 4.275 };
 {
-  const s = newSlide('Hovedpræsentation · 7 slides', 'morph');
+  const s = newSlide(SEC, 'morph');
   img(s, 'bg_green.jpg', { x: 0, y: 0, w: 13.333, h: 7.5, objectName: 'bg' });
   kicker(s, '04  ·  INTERFACEDESIGN');
-  title(s, 'En digital fodboldoplevelse');
+  title(s, 'Trøjerne skal sælge stemningen', { w: 12.13 });
+  choice(s, 'Forsiden er et omklædningsrum – fordi købet starter med nostalgi, ikke med en produktliste.');
   rect(s, { x: D.x, y: D.y - 0.26, w: D.w, h: 0.26, fill: { color: '1E1F1A' } }, '!!dbar');
   txt(s, '●  ●  ●      kitclubdk.myshopify.com', { x: D.x + 0.12, y: D.y - 0.235, w: 5, h: 0.2, fontSize: 9, color: '8C8677', objectName: '!!durl' });
   img(s, 'desktop.jpg', { x: D.x, y: D.y, w: D.w, h: D.h, objectName: '!!desktop', altText: 'Faktisk screenshot af KITCLUBs forside på desktop med trøjestangen' });
@@ -216,253 +217,216 @@ const D = { x: 0.6, y: 1.98, w: 7.9, h: 4.444 };
     const p = px(u, v);
     s.addText(String(n), { shape: pres.shapes.OVAL, x: p.x - 0.19, y: p.y - 0.19, w: 0.38, h: 0.38, fill: { color: C.brass }, line: { color: C.ink, width: 1.5 }, fontFace: H, fontSize: 14, bold: true, color: C.ink, align: 'center', valign: 'middle', margin: 0, objectName: 'mk' + n });
   };
-  marker(1, 300, 150);
-  marker(2, 624, 372);
-  marker(3, 54, 150);
-  const cx = 8.95, cw = 3.78;
-  const concept = (n, y, head, body) => {
-    txt(s, [
-      { text: n + '   ' + head, options: { fontFace: H, fontSize: 20, bold: true, color: C.cream, breakLine: true } },
-      { text: body, options: { fontSize: 13.5, color: C.muted } },
-    ], { x: cx, y, w: cw, h: 1.3, objectName: 'c' + n, paraSpaceAfter: 4 });
-  };
-  concept(1, 1.95, 'Lighed', 'Ens bøjler og ens produktfotos – trøjerne opfattes som én samling.');
-  concept(2, 3.4, 'Nærhed', 'Klub, sæson og pris står tæt på den trøje, de hører til.');
-  concept(3, 4.85, 'Visuelt hierarki', 'Trøjerne er det primære element – derefter overskriften og knapperne.');
-  txt(s, 'Faktisk screenshot af forsiden (desktop, 28.11.2026). Stemningsbilledet bag trøjerne er AI-genereret og mærket på siden.', { x: D.x, y: 6.5, w: D.w, h: 0.25, fontSize: 9, color: C.muted, italic: true, objectName: 'cap' });
+  marker(1, 300, 150); marker(2, 624, 372); marker(3, 54, 150);
+  const concept = (n, y, head, body) => txt(s, [
+    { text: n + '   ' + head, options: { fontFace: H, fontSize: 20, bold: true, color: C.cream, breakLine: true } },
+    { text: body, options: { fontSize: 14, color: C.muted } },
+  ], { x: 8.6, y, w: 4.13, h: 1.2, objectName: 'c' + n, paraSpaceAfter: 4 });
+  concept(1, 2.15, 'Lighed', 'Ens ophæng og fotos → én kurateret samling, ikke et loppemarked.');
+  concept(2, 3.55, 'Nærhed', 'Klub, sæson og pris ved trøjen → kunden skal ikke lede.');
+  concept(3, 4.95, 'Visuelt hierarki', 'Trøjen kommer først, fordi købet starter emotionelt.');
+  txt(s, 'Faktisk screenshot af forsiden (desktop). Stemningsbilledet bag trøjerne er AI-genereret og mærket på siden.', { x: D.x, y: 6.56, w: D.w, h: 0.25, fontSize: 9, color: C.muted, italic: true, objectName: 'cap' });
   footer(s, 'Kilder: Rold (2024, s. 106–107, 118–121); rapporten s. 8; bilag 5.', '04 / 07');
-  for (let n = 1; n <= 3; n++) click(s, [{ name: 'mk' + n, fx: 'zoom', dur: 400 }, { name: 'c' + n, fx: 'rise', delay: 150, dur: 500 }]);
-  notes[s._no] = `SLIDE 4 · En digital fodboldoplevelse – desktop (første del af ca. 45 sek.)
+  const fx = [];
+  for (let n = 1; n <= 3; n++) fx.push({ name: 'mk' + n, fx: 'zoom', delay: (n - 1) * 450, dur: 400 }, { name: 'c' + n, fx: 'rise', delay: (n - 1) * 450 + 150, dur: 500 });
+  click(s, fx);
+  notes[s._no] = `SLIDE 4 · Trøjerne skal sælge stemningen – desktop (første del af ca. 40 sek.)
 
-Forsiden er et omklædningsrum med trøjerne på en stang.
+Jeg valgte, at forsiden skulle føles som et omklædningsrum, fordi købet starter med nostalgi.
 
-[KLIK 1] Trøjerne hænger og er fotograferet ens – derfor ses de som én samling. Det er loven om lighed.
-[KLIK 2] Klub, sæson og pris står ved trøjen – loven om nærhed.
-[KLIK 3] I det visuelle hierarki kommer trøjerne først.
+[KLIK 1 – de tre principper]
+Ens ophæng gør trøjerne til én samling – lighedsloven. Prisen står ved trøjen – nærhedsloven. Og trøjen er øverst i hierarkiet.
 
-[KLIK → Morph til mobilvisning]`;
+[KLIK → Morph til mobil]`;
 }
 
 // =========================================================
-// SLIDE 4B – mobil + brugertest
+// SLIDE 4B – mobil + hvad testen lærte mig
 // =========================================================
 {
-  const s = newSlide('Hovedpræsentation · 7 slides', 'morph');
+  const s = newSlide(SEC, 'morph');
   img(s, 'bg_green.jpg', { x: 0, y: 0, w: 13.333, h: 7.5, objectName: 'bg' });
   kicker(s, '04  ·  INTERFACEDESIGN');
-  title(s, 'En digital fodboldoplevelse');
-  const d = { x: 0.6, y: 2.2, w: 3.9, h: 2.194 };
+  title(s, 'Trøjerne skal sælge stemningen', { w: 12.13 });
+  choice(s, 'Mobilen er ikke en eftertanke: stangen bliver en karrusel med swipe, pile og tæller.');
+  const d = { x: 0.6, y: 2.35, w: 3.9, h: 2.194 };
   rect(s, { x: d.x, y: d.y - 0.18, w: d.w, h: 0.18, fill: { color: '1E1F1A' } }, '!!dbar');
   txt(s, '●  ●  ●   kitclubdk.myshopify.com', { x: d.x + 0.08, y: d.y - 0.165, w: 3, h: 0.15, fontSize: 6.5, color: '8C8677', objectName: '!!durl' });
   img(s, 'desktop.jpg', { x: d.x, y: d.y, w: d.w, h: d.h, objectName: '!!desktop' });
-  txt(s, [
-    { text: 'DESKTOP', options: { bold: true, charSpacing: 3, color: C.brass, fontSize: 11, breakLine: true } },
-    { text: 'Trøjestang over hele bredden', options: { fontSize: 13, color: C.cream } },
-  ], { x: d.x, y: 4.55, w: d.w, h: 0.6, objectName: 'dLbl' });
-  // phone
-  const ph = { x: 4.95, y: 1.72, w: 2.36, h: 4.98 };
+  blockTxt(s, d.x, 4.75, 4.0, 1.5, 'HVORFOR MOBIL FØRST', 'Melanie finder trøjer via TikTok og Instagram – ikke ved at google (R3, r. 36).', 'mLbl', { fs: 13.5 });
+  const ph = { x: 4.95, y: 1.98, w: 2.36, h: 4.8 };
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: ph.x, y: ph.y, w: ph.w, h: ph.h, rectRadius: 0.28, fill: { color: '0B0B09' }, line: { color: C.brass, width: 1 }, objectName: 'phone', shadow: { type: 'outer', color: '000000', opacity: 0.5, blur: 12, offset: 4, angle: 90 } });
-  img(s, 'mobile.jpg', { x: ph.x + 0.12, y: ph.y + 0.16, w: 2.12, h: 4.59, objectName: 'mobile', altText: 'Faktisk screenshot af forsiden på mobil (390 px) med karrusel, pile og tæller' });
-  txt(s, [
-    { text: 'MOBIL · 390 PX', options: { bold: true, charSpacing: 3, color: C.brass, fontSize: 11, breakLine: true } },
-    { text: 'Stangen bliver en karrusel med swipe, pile og tæller (1/3)', options: { fontSize: 13, color: C.cream } },
-  ], { x: d.x, y: 5.35, w: 4.1, h: 0.85, objectName: 'mLbl' });
-  // user tests
+  img(s, 'mobile.jpg', { x: ph.x + 0.15, y: ph.y + 0.16, w: 2.06, h: 4.47, objectName: 'mobile', altText: 'Faktisk screenshot af forsiden på mobil (390 px) med karrusel, pile og tæller' });
   const rx = 7.85, rw = 4.88;
-  txt(s, 'BRUGERTEST · 3 DELTAGERE · 4 OPGAVER', { x: rx, y: 1.78, w: rw, h: 0.3, fontSize: 11, bold: true, charSpacing: 3, color: C.brass, objectName: 'utHead' });
-  hline(s, rx, 2.12, rw, C.brass, 0.75, 'utRule');
-  txt(s, 'IMPLEMENTERET', { x: rx, y: 2.3, w: rw, h: 0.25, fontSize: 10.5, bold: true, charSpacing: 3, color: C.lime, objectName: 'impHead' });
+  txt(s, 'HVAD BRUGERTESTEN LÆRTE MIG', { x: rx, y: 2.05, w: rw, h: 0.3, fontSize: 11, bold: true, charSpacing: 3, color: C.brass, objectName: 'utHead' });
+  hline(s, rx, 2.4, rw, C.brass, 0.75, 'utRule');
+  txt(s, 'Jeg havde prioriteret stemningen – testpersonerne ledte efter information.', { x: rx, y: 2.55, w: rw, h: 0.95, fontFace: H, italic: true, fontSize: 19, color: C.cream, objectName: 'refl' });
   txt(s, [
-    { text: '✓  Alle tre kunne lægge en trøje i kurven', options: { breakLine: true } },
-    { text: '✓  Responsivt design: stang → karrusel' },
-  ], { x: rx, y: 2.62, w: rw, h: 0.8, fontSize: 15, color: C.cream, paraSpaceAfter: 6, objectName: 'impBody' });
-  txt(s, 'IDENTIFICERET · FREMTIDIGE FORBEDRINGER', { x: rx, y: 3.72, w: rw, h: 0.25, fontSize: 10.5, bold: true, charSpacing: 3, color: C.brass, objectName: 'futHead' });
+    { text: 'VIRKER  ', options: { bold: true, charSpacing: 3, color: C.lime, fontSize: 11 } },
+    { text: '✓ Alle tre kunne lægge en trøje i kurven', options: { fontSize: 14.5, color: C.cream } },
+  ], { x: rx, y: 3.62, w: rw, h: 0.35, objectName: 'impBody' });
+  txt(s, 'NÆSTE SKRIDT', { x: rx, y: 4.2, w: rw, h: 0.25, fontSize: 11, bold: true, charSpacing: 3, color: C.brass, objectName: 'futHead' });
   txt(s, [
-    { text: '→  Fragtprisen skal være tydeligere', options: { breakLine: true } },
-    { text: '→  Mål og stand skal op ved prisen', options: { breakLine: true } },
-    { text: '→  Klub- og sæsonfiltre ved større sortiment' },
-  ], { x: rx, y: 4.04, w: rw, h: 1.2, fontSize: 15, color: C.cream, paraSpaceAfter: 6, objectName: 'futBody' });
-  txt(s, '“Nå, den står her. Den burde stå oppe ved prisen.” – Kasper om standen (bilag 7.6, opgave 2)', { x: rx, y: 5.5, w: rw, h: 0.6, fontFace: H, italic: true, fontSize: 13.5, color: C.muted, objectName: 'utQuote' });
+    { text: '→  Fragt, mål og stand op ved prisen', options: { breakLine: true } },
+    { text: '→  En standsskala, der forklarer “meget god”', options: { breakLine: true } },
+    { text: '→  Klub- og sæsonfiltre, når sortimentet vokser' },
+  ], { x: rx, y: 4.52, w: rw, h: 1.3, fontSize: 14.5, color: C.cream, paraSpaceAfter: 6, objectName: 'futBody' });
   footer(s, 'Kilder: Rold (2024, s. 106–107); rapporten s. 8–9; bilag 5 og bilag 7.6. Screenshots: KITCLUB (2026a).', '04 / 07');
-  click(s, [{ name: 'impHead', fx: 'fade', dur: 400 }, { name: 'impBody', fx: 'rise', delay: 120, dur: 500 }]);
-  click(s, [{ name: 'futHead', fx: 'fade', dur: 400 }, { name: 'futBody', fx: 'rise', delay: 120, dur: 500 }, { name: 'utQuote', fx: 'fade', delay: 500, dur: 600 }]);
-  notes[s._no] = `SLIDE 4 · fortsat – mobil og brugertest (anden del af ca. 45 sek.)
+  click(s, [{ name: 'utHead', fx: 'fade', dur: 400 }, { name: 'utRule', fx: 'fade', dur: 400 }, { name: 'refl', fx: 'rise', delay: 150, dur: 600 }, { name: 'impBody', fx: 'fade', delay: 600, dur: 500 }]);
+  click(s, [{ name: 'futHead', fx: 'fade', dur: 400 }, { name: 'futBody', fx: 'rise', delay: 120, dur: 500 }]);
+  notes[s._no] = `SLIDE 4 · fortsat – mobil og brugertest (anden del af ca. 40 sek.)
 
 [Morph: desktop bliver til mobil]
-Designet er responsivt: På mobil bliver stangen til en karrusel med swipe, pile og tæller.
+Mobilen er ikke en eftertanke – Melanie finder trøjer på TikTok og Instagram.
 
-[KLIK 1 – implementeret]
-I brugertesten kunne alle tre lægge en trøje i kurven.
+[KLIK 1 – refleksion]
+Brugertesten lærte mig, at jeg havde prioriteret stemningen over information.
 
-[KLIK 2 – forbedringer]
-Men fragt, mål og stand skal op ved prisen, og filtre bliver relevante, når sortimentet vokser.`;
+[KLIK 2 – næste skridt]
+Derfor skal fragt, mål og stand op ved prisen.`;
 }
 
 // =========================================================
-// SLIDE 5 – Teknologien bag
+// SLIDE 5 – Valg: Shopify
 // =========================================================
 {
-  const s = newSlide('Hovedpræsentation · 7 slides', 'morph');
+  const s = newSlide(SEC, 'fade');
   img(s, 'bg_dark.jpg', { x: 0, y: 0, w: 13.333, h: 7.5, objectName: 'bg' });
   kicker(s, '05  ·  E-HANDELSTEKNOLOGI');
-  title(s, 'Teknologien bag');
-  // storefront
-  const d = { x: 0.6, y: 1.95, w: 2.3, h: 1.294 };
-  rect(s, { x: d.x, y: d.y - 0.12, w: d.w, h: 0.12, fill: { color: '1E1F1A' } }, '!!dbar');
-  img(s, 'desktop.jpg', { x: d.x, y: d.y, w: d.w, h: d.h, objectName: '!!desktop' });
-  txt(s, [
-    { text: 'BUTIKKEN', options: { fontSize: 11, bold: true, charSpacing: 3, color: C.brass, breakLine: true } },
-    { text: 'Shopify Online Store 2.0 · tema baseret på Dawn 16.1.1', options: { fontSize: 14, color: C.cream } },
-  ], { x: 3.15, y: 2.05, w: 3.85, h: 0.9, objectName: 'storeLbl' });
-  // frontend tier
-  txt(s, 'FRONTEND · TEMAET', { x: 0.6, y: 3.55, w: 6.4, h: 0.25, fontSize: 11, bold: true, charSpacing: 3, color: C.brass, objectName: 'feHead' });
-  const fe = [['HTML', 'Struktur'], ['CSS', 'Layout og responsivt design'], ['Liquid', 'Dynamiske produktdata'], ['JavaScript', 'Interaktion · karrusel']];
-  fe.forEach((f, i) => {
-    const x = 0.6 + i * 1.63;
+  title(s, 'Shopify – så min tid går til trøjerne', { w: 12.13 });
+  choice(s, 'Jeg bygger på en SaaS-platform og koder kun selv dér, hvor det gør KITCLUB anderledes.');
+  // why + trade-off
+  blockTxt(s, 0.6, 2.05, 3.05, 1.5, 'HVORFOR SHOPIFY', 'Checkout, betaling, lager, hosting og sikkerhed er løst for mig.', 'why');
+  blockTxt(s, 3.95, 2.05, 3.05, 1.5, 'AFVEJNING', 'En fast månedlig udgift – og ansvaret for apps, adgangskoder og persondata er stadig mit.', 'trade');
+  // tiers
+  txt(s, 'FRONTEND · MIN EGEN KODE I TEMAET', { x: 0.6, y: 3.75, w: 6.4, h: 0.25, fontSize: 11, bold: true, charSpacing: 3, color: C.brass, objectName: 'feHead' });
+  [['HTML', 'Struktur'], ['CSS', 'Responsivt'], ['Liquid', 'Produktdata'], ['JS', 'Karrusel']].forEach((f, i) => {
     s.addText([
       { text: f[0], options: { fontFace: H, fontSize: 17, bold: true, color: f[0] === 'Liquid' ? C.lime : C.cream, breakLine: true } },
-      { text: f[1], options: { fontSize: 11.5, color: C.muted } },
-    ], { shape: pres.shapes.RECTANGLE, x, y: 3.87, w: 1.5, h: 1.0, fill: { color: '1C1D17' }, line: { color: C.brass, width: 0.75 }, margin: [6, 8, 6, 8], valign: 'top', fontFace: B, objectName: 'fe' + i });
+      { text: f[1], options: { fontSize: 12, color: C.muted } },
+    ], { shape: pres.shapes.RECTANGLE, x: 0.6 + i * 1.63, y: 4.07, w: 1.5, h: 0.78, fill: { color: '1C1D17' }, line: { color: C.brass, width: 0.75 }, margin: [5, 8, 5, 8], valign: 'top', fontFace: B, objectName: 'fe' + i });
   });
-  // shopify tier
-  txt(s, 'SHOPIFY · SAAS-PLATFORMEN', { x: 0.6, y: 5.12, w: 6.4, h: 0.25, fontSize: 11, bold: true, charSpacing: 3, color: C.brass, objectName: 'spHead' });
+  txt(s, 'SHOPIFY · SAAS-PLATFORMEN', { x: 0.6, y: 5.1, w: 6.4, h: 0.25, fontSize: 11, bold: true, charSpacing: 3, color: C.brass, objectName: 'spHead' });
   const sp = ['Produkter', 'Lager', 'Kurv', 'Checkout', 'Ordrer'];
   sp.forEach((t, i) => {
     const x = 0.6 + i * 1.3;
-    s.addText(t, { shape: pres.shapes.RECTANGLE, x, y: 5.44, w: 1.12, h: 0.55, fill: { color: C.green }, line: { type: 'none' }, fontFace: B, fontSize: 13, bold: true, color: C.cream, align: 'center', valign: 'middle', margin: 0, objectName: 'sp' + i });
-    if (i < 4) txt(s, '›', { x: x + 1.12, y: 5.44, w: 0.18, h: 0.55, fontSize: 16, color: C.brass, align: 'center', valign: 'middle', objectName: 'spA' + i });
+    s.addText(t, { shape: pres.shapes.RECTANGLE, x, y: 5.42, w: 1.12, h: 0.52, fill: { color: C.green }, line: { type: 'none' }, fontFace: B, fontSize: 13, bold: true, color: C.cream, align: 'center', valign: 'middle', margin: 0, objectName: 'sp' + i });
+    if (i < 4) txt(s, '›', { x: x + 1.12, y: 5.42, w: 0.18, h: 0.52, fontSize: 16, color: C.brass, align: 'center', valign: 'middle', objectName: 'spA' + i });
   });
-  txt(s, 'Shopify står for hosting, sikkerhed og betaling – jeg for tema, apps, adgangskoder og persondata.', { x: 0.6, y: 6.12, w: 6.4, h: 0.5, fontSize: 12, color: C.muted, objectName: 'spNote' });
   // code
   const cx = 7.45, cw = 5.28;
-  rect(s, { x: cx, y: 1.83, w: cw, h: 2.05, fill: { color: '0C0D0A' }, line: { color: C.line, width: 0.75 } }, 'codeBox');
-  txt(s, 'kc-boutique-wall-item.liquid · linje 19 og 26 (bilag 5)', { x: cx + 0.18, y: 1.93, w: cw - 0.3, h: 0.22, fontFace: M, fontSize: 8.5, color: '8C8677', objectName: 'codeHead' });
+  rect(s, { x: cx, y: 2.05, w: cw, h: 1.85, fill: { color: '0C0D0A' }, line: { color: C.line, width: 0.75 } }, 'codeBox');
+  txt(s, 'kc-boutique-wall-item.liquid · linje 19 og 26 (bilag 5)', { x: cx + 0.18, y: 2.14, w: cw - 0.3, h: 0.22, fontFace: M, fontSize: 8.5, color: '8C8677', objectName: 'codeHead' });
   const ln = (n) => ({ text: n + '  ', options: { color: '6E6A5E' } });
   const tk = (t) => ({ text: t, options: { color: C.lime, bold: true } });
   const pl = (t, br) => ({ text: t, options: { color: C.cream, breakLine: !!br } });
   txt(s, [
     ln('19'), pl('<a class="kc-boutique-product"', true),
     pl('      href="'), tk('{{ product.url }}'), pl('">', true),
-    pl('…', true),
-    ln('26'), pl('<span class="kc-boutique-price" …>', true),
-    pl('      … '), tk('{{ product.price | money_with_currency }}'), pl('', false),
-  ], { x: cx + 0.18, y: 2.25, w: cw - 0.3, h: 1.2, fontFace: M, fontSize: 11.5, objectName: 'code', lineSpacingMultiple: 1.05 });
-  txt(s, 'Liquid indsætter produktets URL og pris fra Shopify i HTML’en', { x: cx + 0.18, y: 3.5, w: cw - 0.3, h: 0.25, fontSize: 11, italic: true, color: C.brass, objectName: 'codeCap' });
+    ln('26'), pl('… '), tk('{{ product.price | money_with_currency }}'), pl('', false),
+  ], { x: cx + 0.18, y: 2.45, w: cw - 0.3, h: 0.9, fontFace: M, fontSize: 11.5, objectName: 'code', lineSpacingMultiple: 1.05 });
+  txt(s, 'Liquid henter URL og pris fra Shopify ind på trøjestangen', { x: cx + 0.18, y: 3.5, w: cw - 0.3, h: 0.25, fontSize: 11, italic: true, color: C.brass, objectName: 'codeCap' });
   // test order
-  img(s, 'order_crop.jpg', { x: cx, y: 4.32, w: 2.85, h: 1.791, objectName: 'order', altText: 'Screenshot fra Shopify Admin: testordre #1001, betalt i testtilstand' });
-  txt(s, 'TESTBETALING – IKKE ET KUNDESALG', { x: cx, y: 4.07, w: 2.85, h: 0.2, fontSize: 9, bold: true, charSpacing: 2, color: C.brass, objectName: 'orderTag' });
+  txt(s, 'TESTBETALING – IKKE ET KUNDESALG', { x: cx, y: 4.12, w: 2.85, h: 0.2, fontSize: 9, bold: true, charSpacing: 2, color: C.brass, objectName: 'orderTag' });
+  img(s, 'order_crop.jpg', { x: cx, y: 4.37, w: 2.6, h: 1.634, objectName: 'order', altText: 'Screenshot fra Shopify Admin: testordre #1001, betalt i testtilstand' });
   txt(s, [
     { text: 'TESTORDRE #1001', options: { fontSize: 11, bold: true, charSpacing: 3, color: C.brass, breakLine: true } },
-    { text: '✓ Testkøb gennemført', options: { fontSize: 13.5, color: C.cream, breakLine: true } },
-    { text: '✓ Registreret i Shopify Admin', options: { fontSize: 13.5, color: C.cream, breakLine: true } },
-    { text: '✓ Lager ændret fra 1 til 0', options: { fontSize: 13.5, color: C.cream } },
-  ], { x: cx + 3.05, y: 4.32, w: 2.25, h: 1.6, paraSpaceAfter: 5, objectName: 'orderFacts' });
-  txt(s, 'Før drift: rigtige betalinger, ordremails og GA4-e-handelshændelser skal verificeres.', { x: cx, y: 6.25, w: cw, h: 0.42, fontSize: 11, italic: true, color: C.muted, objectName: 'orderNote' });
+    { text: '✓ Købsflowet virker', options: { fontSize: 13.5, color: C.cream, breakLine: true } },
+    { text: '✓ Lager 1 → 0', options: { fontSize: 13.5, color: C.cream } },
+  ], { x: cx + 2.8, y: 4.37, w: 2.48, h: 1.0, paraSpaceAfter: 5, objectName: 'orderFacts' });
+  txt(s, [
+    { text: 'NÆSTE  ', options: { bold: true, charSpacing: 3, color: C.lime, fontSize: 10.5 } },
+    { text: 'Rigtige betalinger, ordremails og GA4-e-handelshændelser – så jeg kan måle konvertering.', options: { color: C.muted, fontSize: 12 } },
+  ], { x: cx + 2.8, y: 5.42, w: 2.48, h: 1.1, objectName: 'orderNote' });
   footer(s, 'Kilder: Bergfors (2025, s. 23–25, 38–44); rapporten s. 7–8; bilag 1, 4 og 5.', '05 / 07');
-  click(s, [{ name: 'feHead', fx: 'fade', dur: 400 }].concat([0, 1, 2, 3].map(i => ({ name: 'fe' + i, fx: 'rise', delay: 100 + i * 130, dur: 450 }))).concat([
-    { name: 'codeBox', fx: 'fade', delay: 500, dur: 400 }, { name: 'codeHead', fx: 'fade', delay: 500, dur: 400 }, { name: 'code', fx: 'wipeRight', delay: 650, dur: 700 }, { name: 'codeCap', fx: 'fade', delay: 1100, dur: 400 }]));
-  click(s, [{ name: 'spHead', fx: 'fade', dur: 400 }].concat(sp.flatMap((_, i) => [{ name: 'sp' + i, fx: 'fade', delay: 100 + i * 160, dur: 350 }].concat(i < 4 ? [{ name: 'spA' + i, fx: 'fade', delay: 180 + i * 160, dur: 300 }] : []))).concat([{ name: 'spNote', fx: 'fade', delay: 950, dur: 400 }]));
+  click(s, [{ name: 'why', fx: 'rise', dur: 500 }, { name: 'trade', fx: 'rise', delay: 250, dur: 500 }]);
+  click(s, [{ name: 'feHead', fx: 'fade', dur: 400 }].concat([0, 1, 2, 3].map(i => ({ name: 'fe' + i, fx: 'rise', delay: 100 + i * 110, dur: 400 })))
+    .concat([{ name: 'spHead', fx: 'fade', delay: 400, dur: 400 }])
+    .concat(sp.flatMap((_, i) => [{ name: 'sp' + i, fx: 'fade', delay: 500 + i * 120, dur: 300 }].concat(i < 4 ? [{ name: 'spA' + i, fx: 'fade', delay: 560 + i * 120, dur: 250 }] : [])))
+    .concat([{ name: 'codeBox', fx: 'fade', delay: 300, dur: 400 }, { name: 'codeHead', fx: 'fade', delay: 300, dur: 400 }, { name: 'code', fx: 'wipeRight', delay: 450, dur: 700 }, { name: 'codeCap', fx: 'fade', delay: 900, dur: 400 }]));
   click(s, [{ name: 'orderTag', fx: 'fade', dur: 400 }, { name: 'order', fx: 'zoom', delay: 100, dur: 500 }, { name: 'orderFacts', fx: 'rise', delay: 400, dur: 500 }, { name: 'orderNote', fx: 'fade', delay: 700, dur: 500 }]);
-  notes[s._no] = `SLIDE 5 · Teknologien bag (ca. 45 sek.)
+  notes[s._no] = `SLIDE 5 · Shopify – så min tid går til trøjerne (ca. 35 sek.)
 
-Webshoppen kører på Shopify med et tema baseret på Dawn.
+[KLIK 1 – hvorfor og afvejning]
+Jeg valgte Shopify, fordi en SaaS-platform løser checkout, betaling og sikkerhed. Prisen er en fast månedlig udgift.
 
-[KLIK 1 – frontend og kode]
-HTML giver strukturen, CSS layoutet og det responsive design, og JavaScript styrer karrusellen. Liquid henter data fra Shopify – her produktets URL og pris.
-
-[KLIK 2 – Shopify]
-Shopify er en SaaS-platform, der står for produkter, lager, kurv, checkout og ordrer.
+[KLIK 2 – egen kode]
+Selv koder jeg dér, hvor det gør en forskel: Liquid henter pris og URL til trøjestangen, og CSS gør den til en karrusel.
 
 [KLIK 3 – testordre]
-Testordre #1001 er en testbetaling, ikke et kundesalg. Den blev registreret i Shopify Admin, og lageret gik fra én til nul. Rigtige betalinger og ordremails skal testes før drift.`;
+Testordre #1001 viser, at flowet virker, og at lageret går fra én til nul. Det er en test – ikke et salg.`;
 }
 
 // =========================================================
 // SLIDE 6 – Kan det betale sig?
 // =========================================================
 {
-  const s = newSlide('Hovedpræsentation · 7 slides', 'fade');
+  const s = newSlide(SEC, 'fade');
   img(s, 'bg_dark.jpg', { x: 0, y: 0, w: 13.333, h: 7.5, objectName: 'bg' });
   kicker(s, '06  ·  ØKONOMISK GENNEMFØRLIGHED');
-  title(s, 'Kan det betale sig?');
-  txt(s, 'Normaldrift: 20 salg/md.  ·  750 kr. salgspris  ·  375 kr. indkøbspris  ·  CPA 40 kr.', { x: 0.6, y: 1.5, w: 9, h: 0.3, fontSize: 13.5, color: C.muted, objectName: 'assume' });
-  // ledger
+  title(s, 'Kan det betale sig?', { w: 12.13 });
+  txt(s, [
+    { text: 'JA – I BUDGETTET.  ', options: { bold: true, charSpacing: 3, color: C.lime, fontSize: 11 } },
+    { text: 'Normaldrift: 20 salg/md. · 750 kr. salgspris · 375 kr. indkøbspris · CPA 40 kr. Endnu ikke valideret i drift.', options: { color: C.muted, fontSize: 13.5 } },
+  ], { x: 0.6, y: 1.52, w: 12.13, h: 0.34, objectName: 'assume' });
   const lx = 0.6, lw = 5.55; let ly = 2.05;
   txt(s, 'INDTJENING PR. KUNDE · ÉN TRØJE', { x: lx, y: ly, w: lw, h: 0.25, fontSize: 11, bold: true, charSpacing: 3, color: C.brass, objectName: 'lgHead' });
   hline(s, lx, ly + 0.33, lw, C.brass, 0.75, 'lgRule');
   const rows = [
-    ['Kundebetaling inkl. 69 kr. fragt', '819,00', 0],
-    ['Varekøb', '−375,00', 0],
-    ['Brugtmoms (20 % af 444 kr.)', '−88,80', 0],
-    ['Øvrige variable omkostninger*', '−104,23', 0],
-    ['Dækningsbidrag før CPA', '250,97', 1],
-    ['CPA · markedsføring pr. ny kunde', '−40,00', 0],
-    ['Dækningsbidrag efter CPA', '210,97', 2],
+    ['Kundebetaling inkl. 69 kr. fragt', '819,00', 0], ['Varekøb', '−375,00', 0], ['Brugtmoms (20 % af 444 kr.)', '−88,80', 0],
+    ['Øvrige variable omkostninger*', '−104,23', 0], ['Dækningsbidrag før CPA', '250,97', 1], ['CPA · markedsføring pr. ny kunde', '−40,00', 0], ['Dækningsbidrag efter CPA', '210,97', 2],
   ];
   ly += 0.45;
   rows.forEach((r, i) => {
     const y = ly + i * 0.4 + (r[2] ? 0.04 : 0) + (i > 4 ? 0.04 : 0);
     if (r[2]) hline(s, lx, y - 0.04, lw, r[2] === 2 ? C.brass : C.line, r[2] === 2 ? 1.25 : 0.75, 'lgL' + i);
-    txt(s, [
-      { text: r[0], options: { bold: !!r[2], color: r[2] === 2 ? C.cream : (r[2] ? C.cream : 'D9D0BD') } },
-    ], { x: lx, y: y + 0.02, w: 3.9, h: 0.34, fontSize: 15, valign: 'middle', objectName: 'lgT' + i });
+    txt(s, r[0], { x: lx, y: y + 0.02, w: 3.9, h: 0.34, fontSize: 15, bold: !!r[2], color: r[2] ? C.cream : 'D9D0BD', valign: 'middle', objectName: 'lgT' + i });
     txt(s, r[1], { x: lx + 3.9, y: y + 0.02, w: lw - 3.9, h: 0.34, fontSize: 15, bold: !!r[2], color: r[2] === 2 ? C.lime : C.cream, align: 'right', valign: 'middle', objectName: 'lgV' + i });
   });
   txt(s, '* Hjemtagning og klargøring 29,60 · fragtlabel 47,20 · betalingsgebyr 17,43 · returreserve 10,00', { x: lx, y: 5.42, w: lw, h: 0.4, fontSize: 10, color: C.muted, objectName: 'lgFoot' });
-  // scoreboard
   const bx = 6.75, bw = 5.98, by = 2.0, rh = 1.12;
   rect(s, { x: bx, y: by, w: bw, h: rh * 3 + 0.08, fill: { color: '0C0D0A' }, line: { color: C.brass, width: 1.25 } }, 'board');
-  const tiles = [
-    ['211', 'kr.', 'Dækningsbidrag pr. kunde', 'efter CPA – ikke nettooverskud'],
-    ['95', 'kr.', 'Effektiv timeløn før skat', '3.883 kr./md. ÷ ca. 40,8 timer'],
-    ['16.633', 'kr.', 'Kapitalbehov', 'ved et lager på 30 trøjer'],
-  ];
-  tiles.forEach((t, i) => {
+  [['211', 'Dækningsbidrag pr. kunde', 'efter CPA – ikke nettooverskud'], ['95', 'Effektiv timeløn før skat', '3.883 kr./md. ÷ ca. 40,8 timer'], ['16.633', 'Kapitalbehov', 'ved et lager på 30 trøjer']].forEach((t, i) => {
     const y = by + 0.04 + i * rh;
     if (i) hline(s, bx + 0.25, y, bw - 0.5, C.line, 0.75, 'bdL' + i);
-    txt(s, [
-      { text: t[0], options: { fontFace: H, fontSize: 46, bold: true, color: C.cream } },
-      { text: ' ' + t[1], options: { fontFace: H, fontSize: 20, color: C.brass } },
-    ], { x: bx + 0.3, y: y + 0.12, w: 2.95, h: 0.88, valign: 'middle', objectName: 'num' + i });
-    txt(s, [
-      { text: t[2], options: { fontSize: 15, bold: true, color: C.cream, breakLine: true } },
-      { text: t[3], options: { fontSize: 12, color: C.muted } },
-    ], { x: bx + 3.3, y: y + 0.2, w: bw - 3.5, h: 0.75, valign: 'middle', objectName: 'lbl' + i });
+    txt(s, [{ text: t[0], options: { fontFace: H, fontSize: 46, bold: true, color: C.cream } }, { text: ' kr.', options: { fontFace: H, fontSize: 20, color: C.brass } }], { x: bx + 0.3, y: y + 0.12, w: 2.95, h: 0.88, valign: 'middle', objectName: 'num' + i });
+    txt(s, [{ text: t[1], options: { fontSize: 15, bold: true, color: C.cream, breakLine: true } }, { text: t[2], options: { fontSize: 12, color: C.muted } }], { x: bx + 3.3, y: y + 0.2, w: bw - 3.5, h: 0.75, valign: 'middle', objectName: 'lbl' + i });
   });
-  // sensitivity
-  const sy = 5.62;
-  txt(s, 'FØLSOMHED · EFFEKTIV TIMELØN VED INDKØBSPRIS', { x: bx, y: sy, w: bw, h: 0.25, fontSize: 10.5, bold: true, charSpacing: 3, color: C.brass, objectName: 'sHead' });
+  const sy = 5.55;
+  txt(s, 'INDKØBSPRISEN AFGØR DET · TIMELØN VED INDKØB', { x: bx, y: sy, w: bw, h: 0.25, fontSize: 10.5, bold: true, charSpacing: 3, color: C.brass, objectName: 'sHead' });
   const sx0 = bx + 0.2, sx1 = bx + bw - 0.2, scale = (v) => sx0 + (v - 55) / (115 - 55) * (sx1 - sx0);
   hline(s, sx0, sy + 0.62, sx1 - sx0, C.line, 2, 'sAxis');
   [[66, '450 kr. → ca. 66 kr./t'], [95, 'Basis 375 kr. → 95 kr./t'], [105, '350 kr. → ca. 105 kr./t']].forEach((p, i) => {
     const x = scale(p[0]);
     s.addShape(pres.shapes.OVAL, { x: x - 0.08, y: sy + 0.54, w: 0.16, h: 0.16, fill: { color: i === 1 ? C.cream : C.brass }, line: { type: 'none' }, objectName: 'sDot' + i });
     const al = i === 0 ? 'left' : (i === 2 ? 'right' : 'center');
-    const tx = i === 0 ? x - 0.1 : (i === 2 ? x - 2.1 + 0.1 : x - 1.05);
+    const tx = i === 0 ? x - 0.1 : (i === 2 ? x - 2.0 : x - 1.05);
     txt(s, p[1], { x: tx, y: i === 1 ? sy + 0.76 : sy + 0.3, w: 2.1, h: 0.22, fontSize: 11, color: i === 1 ? C.cream : C.muted, align: al, objectName: 'sLbl' + i });
   });
-  txt(s, 'Budgetscenarier – ikke realiserede resultater. Salgspris, indkøbspris, CPA og volumen er endnu ikke valideret i drift.', { x: lx, y: 5.95, w: lw, h: 0.6, fontSize: 11.5, italic: true, color: C.brass, objectName: 'disc' });
-  footer(s, 'Kilder: rapporten s. 10–12; bilag 6 (KITCLUB, 2026b). Beløb i kr. inkl. moms.', '06 / 07');
+  txt(s, [
+    { text: 'DERFOR  ', options: { bold: true, charSpacing: 3, color: C.lime, fontSize: 11, fontFace: B } },
+    { text: 'er samlekøb min strategi – og jeg accepterer en lav timeløn, fordi overskuddet geninvesteres.', options: { fontFace: H, italic: true, fontSize: 15, color: C.cream } },
+  ], { x: lx, y: 5.9, w: lw, h: 0.8, objectName: 'disc' });
+  footer(s, 'Kilder: rapporten s. 10–12; bilag 6, tabel B6.1–B6.4 (KITCLUB, 2026b). Beløb i kr. inkl. moms.', '06 / 07');
   const lgNames = ['lgHead', 'lgRule'].concat(rows.flatMap((r, i) => (r[2] ? ['lgL' + i] : []).concat(['lgT' + i, 'lgV' + i])));
   let dly = 0;
-  click(s, lgNames.map((n) => { const it = { name: n, fx: n.startsWith('lgT') || n.startsWith('lgV') ? 'wipeRight' : 'fade', delay: dly, dur: 350 }; if (n.startsWith('lgV')) dly += 170; return it; }).concat([{ name: 'lgFoot', fx: 'fade', delay: dly, dur: 400 }]));
-  click(s, [{ name: 'board', fx: 'fade', dur: 400 }, { name: 'num0', fx: 'zoom', delay: 150, dur: 500 }, { name: 'lbl0', fx: 'fade', delay: 350, dur: 450 }]);
-  click(s, [{ name: 'bdL1', fx: 'fade', dur: 300 }, { name: 'num1', fx: 'zoom', delay: 100, dur: 500 }, { name: 'lbl1', fx: 'fade', delay: 300, dur: 450 }]);
-  click(s, [{ name: 'bdL2', fx: 'fade', dur: 300 }, { name: 'num2', fx: 'zoom', delay: 100, dur: 500 }, { name: 'lbl2', fx: 'fade', delay: 300, dur: 450 }]);
-  click(s, ['sHead', 'sAxis', 'sDot0', 'sDot1', 'sDot2', 'sLbl0', 'sLbl1', 'sLbl2'].map((n, i) => ({ name: n, fx: 'fade', delay: i * 80, dur: 400 })).concat([{ name: 'disc', fx: 'fade', delay: 700, dur: 500 }]));
-  notes[s._no] = `SLIDE 6 · Kan det betale sig? (ca. 60 sek.)
+  click(s, lgNames.map((n) => { const it = { name: n, fx: n.startsWith('lgT') || n.startsWith('lgV') ? 'wipeRight' : 'fade', delay: dly, dur: 350 }; if (n.startsWith('lgV')) dly += 150; return it; }).concat([{ name: 'lgFoot', fx: 'fade', delay: dly, dur: 400 }]));
+  click(s, [{ name: 'board', fx: 'fade', dur: 400 }, { name: 'num0', fx: 'zoom', delay: 150, dur: 500 }, { name: 'lbl0', fx: 'fade', delay: 300, dur: 400 },
+    { name: 'bdL1', fx: 'fade', delay: 900, dur: 300 }, { name: 'num1', fx: 'zoom', delay: 1000, dur: 500 }, { name: 'lbl1', fx: 'fade', delay: 1150, dur: 400 },
+    { name: 'bdL2', fx: 'fade', delay: 1750, dur: 300 }, { name: 'num2', fx: 'zoom', delay: 1850, dur: 500 }, { name: 'lbl2', fx: 'fade', delay: 2000, dur: 400 }]);
+  click(s, ['sHead', 'sAxis', 'sDot0', 'sDot1', 'sDot2', 'sLbl0', 'sLbl1', 'sLbl2'].map((n, i) => ({ name: n, fx: 'fade', delay: i * 80, dur: 400 })).concat([{ name: 'disc', fx: 'rise', delay: 800, dur: 600 }]));
+  notes[s._no] = `SLIDE 6 · Kan det betale sig? (ca. 55 sek.)
 
-Nu til lad-sig-gørligheden. Tallene er budgetscenarier ved 20 salg om måneden.
+Så det afgørende: Kan det betale sig? Ja – i budgettet, ved 20 salg om måneden.
 
 [KLIK 1 – beregningen]
-Kunden betaler 819 kroner inklusive fragt. Jeg trækker varekøbet på 375, brugtmomsen, de øvrige variable omkostninger og 40 kroner i CPA fra.
+Kunden betaler 819 kroner. Efter varekøb, brugtmoms, omkostninger og CPA er der 211 kroner tilbage.
 
-[KLIK 2] Det giver 211 kroner i dækningsbidrag pr. kunde. Det er ikke overskud – faste omkostninger og min tid er ikke trukket fra.
-[KLIK 3] Med 3.883 kroner om måneden og cirka 41 timer bliver min timeløn 95 kroner før skat.
-[KLIK 4] Et lager på 30 trøjer kræver 16.633 kroner – men det bygges op gradvist.
+[KLIK 2 – nøgletallene]
+Det giver 95 kroner i timen før skat, og et lager på 30 trøjer kræver 16.633 kroner.
 
-[KLIK 5 – følsomhed]
-Indkøbsprisen er den store risiko: Ved 450 kroner falder timelønnen til 66. Tallene er ikke valideret i drift. Jeg accepterer en lav timeløn, fordi jeg geninvesterer.`;
+[KLIK 3 – følsomhed]
+Men indkøbsprisen afgør det: Ved 450 kroner falder timelønnen til 66. Derfor er samlekøb min strategi. Jeg accepterer en lav timeløn, fordi overskuddet geninvesteres.`;
 }
 
 // =========================================================
@@ -483,54 +447,59 @@ function closingScene(s, withAnim) {
     { name: 'endTag', fx: 'fade', delay: 1700, dur: 600 }, { name: 'endUrl', fx: 'fade', delay: 1900, dur: 600 }, { name: 'endArch', fx: 'fade', delay: 1900, dur: 600 }]);
 }
 {
-  const s = newSlide('Hovedpræsentation · 7 slides', 'fade');
+  const s = newSlide(SEC, 'fade');
   img(s, 'bg_green.jpg', { x: 0, y: 0, w: 13.333, h: 7.5, objectName: 'bg' });
   kicker(s, '07  ·  BESLUTNING');
-  title(s, 'Første fløjt');
-  txt(s, 'Jeg går videre med en lille pilot – inden for mit acceptable tab.', { x: 0.6, y: 1.5, w: 9, h: 0.35, fontSize: 15, color: C.muted, objectName: 'sub' });
-  // walkway line
+  title(s, 'Første fløjt – hvorfor jeg starter småt', { w: 12.13 });
+  choice(s, 'Mine tal bygger på fem interviews og et regneark. Piloten skal gøre antagelser til data.');
   hline(s, 0.6, 2.32, 12.13, C.brass, 1.25, 'path');
   const ph = [
-    ['1', 'Start småt', ['Tre eksisterende trøjer', 'Ca. 1.100 kr. i likviditet til piloten', 'Affordable loss: maks. 1.500 kr. og 15 timer']],
-    ['2', 'Test idéen', ['Første mål: 2–5 salg og ét samlekøb', 'Bedre produktinfo: fragt, mål, stand', 'Registrér indkøbspris, salgspris, liggetid og tid']],
-    ['3', 'Byg lageret op', ['Geninvestér – 0 kr. i udbetaling i starten', 'Gradvist mod 30–50 trøjer', '20–30 salg/md., hvis piloten understøtter det']],
+    ['1', 'Start småt', ['Tre trøjer, ca. 1.100 kr.', 'Maks. 1.500 kr. og 15 timer']],
+    ['2', 'Test idéen', ['2–5 salg og ét samlekøb', 'Mål pris, liggetid og tid']],
+    ['3', 'Byg op', ['Geninvestér overskuddet', 'Gradvist mod 30–50 trøjer']],
   ];
   ph.forEach((p, i) => {
     const x = 0.6 + i * 4.14, n = 'ph' + i;
-    s.addShape(pres.shapes.OVAL, { x: x - 0.0, y: 2.2, w: 0.24, h: 0.24, fill: { color: i === 0 ? C.lime : C.brass }, line: { color: C.ink, width: 1.5 }, objectName: n + 'Dot' });
+    s.addShape(pres.shapes.OVAL, { x, y: 2.2, w: 0.24, h: 0.24, fill: { color: i === 0 ? C.lime : C.brass }, line: { color: C.ink, width: 1.5 }, objectName: n + 'Dot' });
     txt(s, [
       { text: 'FASE ' + p[0], options: { fontSize: 11, bold: true, charSpacing: 4, color: C.brass, breakLine: true } },
       { text: p[1], options: { fontFace: H, fontSize: 24, bold: true, color: C.cream } },
-    ], { x, y: 2.62, w: 3.85, h: 0.85, objectName: n + 'Head' });
-    txt(s, p[2].map((t, j) => ({ text: t, options: { bullet: { code: '2014' }, breakLine: j < 2 } })), { x, y: 3.52, w: 3.85, h: 1.45, fontSize: 14, color: C.cream, paraSpaceAfter: 5, objectName: n + 'Body' });
+    ], { x, y: 2.6, w: 3.85, h: 0.85, objectName: n + 'Head' });
+    txt(s, p[2].map((t, j) => ({ text: t, options: { bullet: { code: '2014' }, breakLine: j < 1 } })), { x, y: 3.5, w: 3.85, h: 0.8, fontSize: 15, color: C.cream, paraSpaceAfter: 5, objectName: n + 'Body' });
   });
   txt(s, [
-    { text: 'IMAN  ', options: { bold: true, color: C.brass, charSpacing: 3 } },
-    { text: 'means at hand: tre trøjer, kamera, webshop og mine Shopify-kompetencer   ·   ', options: { color: C.muted } },
-    { text: 'AFFORDABLE LOSS', options: { bold: true, color: C.brass, charSpacing: 3 } },
-    { text: '   ·   ', options: { color: C.muted } },
-    { text: 'BOOTSTRAPPING', options: { bold: true, color: C.brass, charSpacing: 3 } },
-  ], { x: 0.6, y: 5.12, w: 12.13, h: 0.3, fontSize: 12, objectName: 'theory' });
-  txt(s, 'KITCLUB har potentiale til at blive et profitabelt hobbyprojekt, hvis indkøbspriserne kan holdes nede, og sortimentet bygges gradvist op.', { x: 0.6, y: 5.6, w: 11.0, h: 0.85, fontFace: H, italic: true, fontSize: 20, color: C.cream, objectName: 'concl' });
-  footer(s, 'Kilder: Pedersen (u.å., s. 5–10, 48–49); rapporten s. 5 og 12; bilag 6.', '07 / 07');
-  for (let i = 0; i < 3; i++) click(s, [{ name: 'ph' + i + 'Dot', fx: 'zoom', dur: 350 }, { name: 'ph' + i + 'Head', fx: 'rise', delay: 100, dur: 500 }, { name: 'ph' + i + 'Body', fx: 'fade', delay: 300, dur: 500 }]);
-  click(s, [{ name: 'theory', fx: 'fade', dur: 500 }, { name: 'concl', fx: 'rise', delay: 300, dur: 700 }]);
+    { text: 'TEORI  ', options: { bold: true, charSpacing: 3, color: C.brass } },
+    { text: 'IMAN, affordable loss og bootstrapping: Jeg bruger det, jeg har, og risikerer kun det, jeg har råd til at tabe.', options: { color: C.cream } },
+  ], { x: 0.6, y: 4.5, w: 12.13, h: 0.32, fontSize: 14, objectName: 'theory' });
+  txt(s, [
+    { text: 'PERSPEKTIV  ', options: { bold: true, charSpacing: 3, color: C.lime } },
+    { text: 'Drops på Instagram og TikTok · MobilePay · filtre på klub og sæson · sælgerformular til hele samlinger', options: { color: C.cream } },
+  ], { x: 0.6, y: 4.95, w: 12.13, h: 0.32, fontSize: 14, objectName: 'persp' });
+  txt(s, 'KITCLUB kan blive et profitabelt hobbyprojekt – hvis indkøbspriserne holdes nede, og sortimentet bygges op gradvist.', { x: 0.6, y: 5.6, w: 11.5, h: 0.85, fontFace: H, italic: true, fontSize: 21, color: C.cream, objectName: 'concl' });
+  footer(s, 'Kilder: Pedersen (u.å., s. 5–10, 48–49); rapporten s. 5, 8 og 12; R2, R3 (bilag 7); bilag 6.', '07 / 07');
+  const phFx = [];
+  for (let i = 0; i < 3; i++) phFx.push({ name: 'ph' + i + 'Dot', fx: 'zoom', delay: i * 500, dur: 350 }, { name: 'ph' + i + 'Head', fx: 'rise', delay: i * 500 + 100, dur: 500 }, { name: 'ph' + i + 'Body', fx: 'fade', delay: i * 500 + 250, dur: 450 });
+  click(s, phFx);
+  click(s, [{ name: 'theory', fx: 'fade', dur: 500 }, { name: 'persp', fx: 'fade', delay: 300, dur: 500 }]);
+  click(s, [{ name: 'concl', fx: 'rise', dur: 700 }]);
   if (!PDF) closingScene(s, true);
-  notes[s._no] = `SLIDE 7 · Første fløjt (ca. 35 sek.)
+  notes[s._no] = `SLIDE 7 · Første fløjt (ca. 40 sek.)
 
-Min beslutning er at gå videre – men småt.
+Hvorfor så ikke bare købe 30 trøjer? Fordi mine tal stadig er antagelser.
 
-[KLIK 1] Jeg starter med mine tre trøjer. Piloten kræver cirka 1.100 kroner, og mit acceptable tab er 1.500 kroner og 15 timer.
-[KLIK 2] Målet er 2–5 salg og ét samlekøb – og jeg måler alt.
-[KLIK 3] Holder tallene, geninvesterer jeg og bygger op mod 30–50 trøjer.
+[KLIK 1 – faserne]
+Jeg starter med mine tre trøjer og risikerer højst 1.500 kroner og 15 timer. Målet er 2–5 salg og ét samlekøb.
 
-[KLIK 4] Det er IMAN og bootstrapping: Jeg bruger det, jeg har.
-KITCLUB kan blive et profitabelt hobbyprojekt, hvis indkøbspriserne holdes nede, og sortimentet bygges op gradvist.
+[KLIK 2 – teori og perspektiv]
+Det er affordable loss og bootstrapping. Næste skridt er drops på Instagram og TikTok og filtre, når sortimentet vokser.
 
-[KLIK 5 – HISTORIEN FORTSÆTTER.] Tak.`;
+[KLIK 3 – konklusion]
+KITCLUB kan blive et profitabelt hobbyprojekt – hvis indkøbspriserne holdes nede.
+
+[KLIK 4 – HISTORIEN FORTSÆTTER.] Tak.`;
 }
 if (PDF) {
-  const s = newSlide('Hovedpræsentation · 7 slides', 'fade');
+  const s = newSlide(SEC, 'fade');
   s.background = { color: C.ink };
   closingScene(s, false);
 }

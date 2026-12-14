@@ -1,117 +1,112 @@
 # KITCLUB – Talemanuskript
 
-Mundtlig eksamen · Webshop – 1. eksterne · ca. 550 ord · ca. 4:45 min. i roligt tempo.
-Tekst i [kantede parenteser] er klik-instrukser og læses ikke op. Samme tekst ligger i PowerPoint-filens talernoter.
+Mundtlig eksamen · Webshop – 1. eksterne · ca. 425 ord · ca. 4 min. i roligt tempo (luft til pauser inden for 5 min.).
+
+Hver slide er bygget op om **et valg, hvorfor jeg traf det, og hvad det kostede**. Tekst i [kantede parenteser] er klik-instrukser og læses ikke op. Samme tekst ligger i PowerPoint-filens talernoter.
 
 ## Slide 1 · Fodboldhistorie. På bøjle. (ca. 20 sek.)
 
 [Sliden står mørk, når I kommer ind]
 [KLIK 1 – lyset tændes, trøjerne og KITCLUB kommer frem]
 
-Det her er KITCLUB – min Shopify-webshop med originale, brugte fodboldtrøjer. Idéen kommer fra min egen interesse for fodbold og vintage-trøjer.
+Det her er KITCLUB – min webshop med originale, brugte fodboldtrøjer. Jeg startede den, fordi jeg selv elsker gamle trøjer og ville bruge det, jeg har lært om e-handel.
 
 [KLIK 2 – navn og eksamen]
 
-Mit spørgsmål er: Kan webshoppen med tre trøjer blive et profitabelt hobbyprojekt med 30–50 trøjer på lager?
+Spørgsmålet er: Kan tre trøjer blive til et profitabelt hobbyprojekt?
 
-[KLIK → næste slide: Morph zoomer ind på trøjerne]
+[KLIK → næste slide]
 
 
 
-## Slide 2 · Hvorfor KITCLUB? (ca. 40 sek.)
+## Slide 2 · Indsigt: problemet er tillid (ca. 35 sek.)
 
-Jeg har lavet fem interviews, tre brugertests og et tjek af 23 annoncer. Det giver kvalitativ indsigt – men det kan ikke generaliseres til hele markedet.
+Jeg startede med at lytte til begge sider: fem interviews, tre brugertests og 23 annoncer. Det giver dybde – ikke noget, der kan generaliseres.
 
 [KLIK 1 – køberne]
-Køberne er i tvivl om ægthed, mål og stand. Det er rationelle købsmotiver. Men trøjen handler også om nostalgi og klub – det emotionelle motiv.
+Køberne vil have trøjen af nostalgi, men tøver, fordi de er i tvivl om ægthed og størrelse.
 
 [KLIK 2 – sælgerne]
 Sælgerne mangler tid og ved ikke, hvad trøjerne er værd.
 
-[KLIK 3 – citaterne]
-Peter køber ikke uden billeder af mærkerne. Og Søren siger, at alternativet ikke er Vinted – det er loftet.
+[KLIK 3 – derfor]
+Derfor gjorde jeg dokumentation til kernen. Problemet er tillid – ikke udvalg.
 
 
 
-## Slide 3 · Fra privat samling til webshop (ca. 40 sek.)
+## Slide 3 · Eget lager – ikke en markedsplads (ca. 35 sek.)
 
-KITCLUB er ikke en markedsplads. Jeg køber trøjerne til eget lager og sælger dem videre.
+[KLIK 1 – processen]
+Jeg valgte at købe til eget lager i stedet for at lave en markedsplads. Så kontrollerer jeg selv ægtheden, og sælgerne får ét samlet bud.
 
-[KLIK 1] Jeg køber hos private – med bud og samlekøb.
-[KLIK 2] Jeg kontrollerer mærker og produktkode.
-[KLIK 3] Jeg fotograferer og måler.
-[KLIK 4] Og så kommer trøjen på webshoppen.
-
-[KLIK 5 – nederste række]
-Med EFU-modellen: Egenskaben er billeder af produktkoden, fordelen er, at kunden kan vurdere ægtheden, og udbyttet er tryghed. Indkøbsprisen er afgørende – Mathias gik fra 700 til 550, men afviste 350. Secondfootballshirts er større, så jeg konkurrerer på gode fund og lave omkostninger.
+[KLIK 2 – hvorfor, afvejning, position]
+Med EFU-modellen: Billeder af produktkoden giver tryghed. Prisen er, at lageret binder kapital. Og jeg kan ikke slå Secondfootballshirts på udvalg – så jeg konkurrerer på gode fund og lave omkostninger.
 
 
 
-## Slide 4 · En digital fodboldoplevelse – desktop (første del af ca. 45 sek.)
+## Slide 4 · Trøjerne skal sælge stemningen – desktop (første del af ca. 40 sek.)
 
-Forsiden er et omklædningsrum med trøjerne på en stang.
+Jeg valgte, at forsiden skulle føles som et omklædningsrum, fordi købet starter med nostalgi.
 
-[KLIK 1] Trøjerne hænger og er fotograferet ens – derfor ses de som én samling. Det er loven om lighed.
-[KLIK 2] Klub, sæson og pris står ved trøjen – loven om nærhed.
-[KLIK 3] I det visuelle hierarki kommer trøjerne først.
+[KLIK 1 – de tre principper]
+Ens ophæng gør trøjerne til én samling – lighedsloven. Prisen står ved trøjen – nærhedsloven. Og trøjen er øverst i hierarkiet.
 
-[KLIK → Morph til mobilvisning]
-
+[KLIK → Morph til mobil]
 
 
-## Slide 4 · fortsat – mobil og brugertest (anden del af ca. 45 sek.)
+
+## Slide 4 · fortsat – mobil og brugertest (anden del af ca. 40 sek.)
 
 [Morph: desktop bliver til mobil]
-Designet er responsivt: På mobil bliver stangen til en karrusel med swipe, pile og tæller.
+Mobilen er ikke en eftertanke – Melanie finder trøjer på TikTok og Instagram.
 
-[KLIK 1 – implementeret]
-I brugertesten kunne alle tre lægge en trøje i kurven.
+[KLIK 1 – refleksion]
+Brugertesten lærte mig, at jeg havde prioriteret stemningen over information.
 
-[KLIK 2 – forbedringer]
-Men fragt, mål og stand skal op ved prisen, og filtre bliver relevante, når sortimentet vokser.
+[KLIK 2 – næste skridt]
+Derfor skal fragt, mål og stand op ved prisen.
 
 
 
-## Slide 5 · Teknologien bag (ca. 45 sek.)
+## Slide 5 · Shopify – så min tid går til trøjerne (ca. 35 sek.)
 
-Webshoppen kører på Shopify med et tema baseret på Dawn.
+[KLIK 1 – hvorfor og afvejning]
+Jeg valgte Shopify, fordi en SaaS-platform løser checkout, betaling og sikkerhed. Prisen er en fast månedlig udgift.
 
-[KLIK 1 – frontend og kode]
-HTML giver strukturen, CSS layoutet og det responsive design, og JavaScript styrer karrusellen. Liquid henter data fra Shopify – her produktets URL og pris.
-
-[KLIK 2 – Shopify]
-Shopify er en SaaS-platform, der står for produkter, lager, kurv, checkout og ordrer.
+[KLIK 2 – egen kode]
+Selv koder jeg dér, hvor det gør en forskel: Liquid henter pris og URL til trøjestangen, og CSS gør den til en karrusel.
 
 [KLIK 3 – testordre]
-Testordre #1001 er en testbetaling, ikke et kundesalg. Den blev registreret i Shopify Admin, og lageret gik fra én til nul. Rigtige betalinger og ordremails skal testes før drift.
+Testordre #1001 viser, at flowet virker, og at lageret går fra én til nul. Det er en test – ikke et salg.
 
 
 
-## Slide 6 · Kan det betale sig? (ca. 60 sek.)
+## Slide 6 · Kan det betale sig? (ca. 55 sek.)
 
-Nu til lad-sig-gørligheden. Tallene er budgetscenarier ved 20 salg om måneden.
+Så det afgørende: Kan det betale sig? Ja – i budgettet, ved 20 salg om måneden.
 
 [KLIK 1 – beregningen]
-Kunden betaler 819 kroner inklusive fragt. Jeg trækker varekøbet på 375, brugtmomsen, de øvrige variable omkostninger og 40 kroner i CPA fra.
+Kunden betaler 819 kroner. Efter varekøb, brugtmoms, omkostninger og CPA er der 211 kroner tilbage.
 
-[KLIK 2] Det giver 211 kroner i dækningsbidrag pr. kunde. Det er ikke overskud – faste omkostninger og min tid er ikke trukket fra.
-[KLIK 3] Med 3.883 kroner om måneden og cirka 41 timer bliver min timeløn 95 kroner før skat.
-[KLIK 4] Et lager på 30 trøjer kræver 16.633 kroner – men det bygges op gradvist.
+[KLIK 2 – nøgletallene]
+Det giver 95 kroner i timen før skat, og et lager på 30 trøjer kræver 16.633 kroner.
 
-[KLIK 5 – følsomhed]
-Indkøbsprisen er den store risiko: Ved 450 kroner falder timelønnen til 66. Tallene er ikke valideret i drift. Jeg accepterer en lav timeløn, fordi jeg geninvesterer.
-
+[KLIK 3 – følsomhed]
+Men indkøbsprisen afgør det: Ved 450 kroner falder timelønnen til 66. Derfor er samlekøb min strategi. Jeg accepterer en lav timeløn, fordi overskuddet geninvesteres.
 
 
-## Slide 7 · Første fløjt (ca. 35 sek.)
 
-Min beslutning er at gå videre – men småt.
+## Slide 7 · Første fløjt (ca. 40 sek.)
 
-[KLIK 1] Jeg starter med mine tre trøjer. Piloten kræver cirka 1.100 kroner, og mit acceptable tab er 1.500 kroner og 15 timer.
-[KLIK 2] Målet er 2–5 salg og ét samlekøb – og jeg måler alt.
-[KLIK 3] Holder tallene, geninvesterer jeg og bygger op mod 30–50 trøjer.
+Hvorfor så ikke bare købe 30 trøjer? Fordi mine tal stadig er antagelser.
 
-[KLIK 4] Det er IMAN og bootstrapping: Jeg bruger det, jeg har.
-KITCLUB kan blive et profitabelt hobbyprojekt, hvis indkøbspriserne holdes nede, og sortimentet bygges op gradvist.
+[KLIK 1 – faserne]
+Jeg starter med mine tre trøjer og risikerer højst 1.500 kroner og 15 timer. Målet er 2–5 salg og ét samlekøb.
 
-[KLIK 5 – HISTORIEN FORTSÆTTER.] Tak.
+[KLIK 2 – teori og perspektiv]
+Det er affordable loss og bootstrapping. Næste skridt er drops på Instagram og TikTok og filtre, når sortimentet vokser.
+
+[KLIK 3 – konklusion]
+KITCLUB kan blive et profitabelt hobbyprojekt – hvis indkøbspriserne holdes nede.
+
+[KLIK 4 – HISTORIEN FORTSÆTTER.] Tak.

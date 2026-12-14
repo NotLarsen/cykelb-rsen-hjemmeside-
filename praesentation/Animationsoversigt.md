@@ -7,15 +7,17 @@ Overgange: **Morph** (PowerPoint 2019 / Microsoft 365) med automatisk fallback t
 | # | Slide | Overgang ind | Klik | Hvad sker der |
 |---|---|---|---|---|
 | 1 | Fodboldhistorie. På bøjle. | Fade | 2 | Start: mørkt omklædningsrum, kun lampen lyser. **Klik 1:** lyset tændes (fade 1,6 s), KITCLUB-logoet zoomer diskret ind, tagline og spørgsmål toner frem. **Klik 2:** navn og eksamen. |
-| 2 | Hvorfor KITCLUB? | **Morph** | 3 | Kameraet zoomer ind på Argentina-trøjen (samme billede, større og forskudt). **Klik 1:** købersiden (overskrift + 3 punkter, glider op én ad gangen). **Klik 2:** sælgersiden. **Klik 3:** de to interviewcitater. |
-| 3 | Fra privat samling til webshop | Fade | 5 | **Klik 1–4:** de fire etiketter hænges op på messingstangen én ad gangen (wipe ned + fade). Etiket 4 viser det rigtige webshop-screenshot. **Klik 5:** EFU, indkøb og konkurrence. |
-| 4 | En digital fodboldoplevelse (desktop) | **Morph** | 3 | Webshop-screenshottet fra etiket 4 vokser op til stor desktopvisning. **Klik 1–3:** nummererede markører på screenshottet + forklaring af lighed, nærhed og visuelt hierarki. |
-| 5 | En digital fodboldoplevelse (mobil) | **Morph** | 2 | Desktopvisningen skrumper til venstre, og mobilen kommer frem (desktop → mobil). **Klik 1:** implementeret. **Klik 2:** identificerede forbedringer + Kaspers citat. |
-| 6 | Teknologien bag | **Morph** | 3 | Webshoppen glider op i hjørnet som "butikken". **Klik 1:** frontend-lag (HTML, CSS, Liquid, JS) + kodeudsnit (wipe). **Klik 2:** Shopify-flowet Produkter › Lager › Kurv › Checkout › Ordrer, ét ad gangen. **Klik 3:** testordre #1001. |
-| 7 | Kan det betale sig? | Fade | 5 | **Klik 1:** beregningen bygges linje for linje (819 → 210,97). **Klik 2:** 211 kr. **Klik 3:** 95 kr. **Klik 4:** 16.633 kr. **Klik 5:** følsomhed (66 / 95 / 105 kr./t) + forbehold. |
-| 8 | Første fløjt | Fade | 5 | **Klik 1–3:** fase 1, 2 og 3. **Klik 4:** teori (IMAN, affordable loss, bootstrapping) + konklusion. **Klik 5:** omklædningsrummet tænder igen – "HISTORIEN FORTSÆTTER." + KITCLUB + klikbart link til webshoppen. |
+| 2 | Problemet er tillid – ikke udvalg | **Morph** | 3 | Kameraet zoomer ind på Argentina-trøjen. **Klik 1:** købersiden + Peters citat. **Klik 2:** sælgersiden + Sørens citat. **Klik 3:** "DERFOR …"-konklusionen. |
+| 3 | Eget lager – ikke en markedsplads | Fade | 2 | **Klik 1:** de fire etiketter hænges op på stangen efter hinanden (wipe ned + fade). **Klik 2:** Hvorfor (EFU) · Afvejning · Position. |
+| 4 | Trøjerne skal sælge stemningen (desktop) | **Morph** | 1 | Webshop-screenshottet fra etiket 4 vokser op til stor desktopvisning. **Klik 1:** markør og forklaring for lighed, nærhed og hierarki kommer frem efter hinanden. |
+| 5 | Trøjerne skal sælge stemningen (mobil) | **Morph** | 2 | Desktop skrumper, mobilen kommer frem. **Klik 1:** refleksionen fra brugertesten + "virker". **Klik 2:** næste skridt. |
+| 6 | Shopify – så min tid går til trøjerne | Fade | 3 | **Klik 1:** hvorfor Shopify + afvejning. **Klik 2:** egen kode (frontend-lag, Shopify-flow, kodeudsnit). **Klik 3:** testordre #1001 + næste skridt. |
+| 7 | Kan det betale sig? | Fade | 3 | **Klik 1:** beregningen bygges linje for linje (819 → 210,97). **Klik 2:** 211 kr. → 95 kr. → 16.633 kr. tændes efter hinanden på scoreboardet. **Klik 3:** følsomhed + "DERFOR er samlekøb min strategi". |
+| 8 | Første fløjt – hvorfor jeg starter småt | Fade | 4 | **Klik 1:** de tre faser efter hinanden. **Klik 2:** teori + perspektiv. **Klik 3:** konklusion. **Klik 4:** omklædningsrummet tænder igen – "HISTORIEN FORTSÆTTER." + KITCLUB + klikbart link til webshoppen. |
 | 9 | Bilagsarkiv (oversigt) | Fade | – | Klikbare kort til B1–B12. Nås ved at klikke videre efter slide 8 eller via "Arkiv ›" nederst til højre på afslutningsbilledet. |
 | 10–21 | B1–B12 backup | Fade | – | **Skjulte slides** – springes over i diasshowet og åbnes kun via links. "‹ Arkiv" øverst til højre fører tilbage til oversigten. |
+
+I alt 20 klik i oplægget (før 30).
 
 Slide 4 og 5 er ét emne (slide "04 / 07") delt i to trin, så Morph kan transformere desktop til mobil. Der er derfor 7 primære emner fordelt på 8 fysiske slides.
 
